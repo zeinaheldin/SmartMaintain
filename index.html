@@ -156,4 +156,1665 @@
       color: var(--text);
       padding: 8px 14px;
       border-radius: 9px;
-      font-size: 0
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+    button:hover { background: #f1f5f4; }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.primary:hover { background: var(--primary-hover); }
+    button.danger { background: var(--danger-bg); color: var(--danger); border-color: #fecaca; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    main { padding: 26px 28px 56px; max-width: 1280px; width: 100%; margin: 0 auto; }
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .page-head h1 { margin: 0; font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
+    .page-head p { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; }
+    .kpi-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.95rem; font-weight: 800; margin: 8px 0 4px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 0.77rem; color: var(--muted); }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 1024px) { .charts-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-head h2 { margin: 0; font-size: 1.02rem; }
+    .card-head span { font-size: 0.78rem; color: var(--muted); }
+    .chart-legend { display: flex; gap: 14px; font-size: 0.78rem; color: var(--muted); align-items: center; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 5px; }
+    .svg-box { width: 100%; overflow: hidden; position: relative; }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+
+    .bar-list { display: flex; flex-direction: column; gap: 13px; margin-top: 8px; }
+    .bar-row-head { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; }
+    .bar-track { height: 9px; background: #edf2f1; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 295px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      body { flex-direction: column; }
+      aside { width: 100%; height: auto; position: static; }
+      .report-grid { grid-template-columns: 1fr; }
+    }
+    .sec-divider {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin: 20px 0 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .form-3col { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; }
+    .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; }
+    .field input[type="text"],
+    .field input[type="date"],
+    .field input[type="url"],
+    .field input[type="password"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .multi-wrap { position: relative; }
+    .multi-trigger {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .multi-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      padding: 8px;
+      max-height: 230px;
+      overflow-y: auto;
+      z-index: 40;
+    }
+    .multi-menu.open { display: block; }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 9px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .check-row:hover { background: #f2f7f6; }
+    .check-row input { width: auto; margin: 0; accent-color: var(--primary); }
+
+    .selected-parts-box {
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .part-item-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 14px;
+    }
+    .part-item-title strong { display: block; font-size: 0.88rem; }
+    .part-item-title small { color: var(--muted); font-size: 0.75rem; }
+    .part-item-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .ctrl-group { display: flex; flex-direction: column; gap: 3px; font-size: 0.73rem; font-weight: 600; color: var(--muted); }
+    .ctrl-group select { padding: 5px 8px; border-radius: 7px; border: 1px solid var(--border); font-size: 0.83rem; }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .qty-stepper button {
+      border: none;
+      border-radius: 0;
+      padding: 4px 10px;
+      font-size: 0.95rem;
+      background: var(--surface-alt);
+    }
+    .qty-stepper button:hover { background: #e6eeec; }
+    .qty-stepper input {
+      width: 48px;
+      border: none;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 2px;
+    }
+
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    .toolbar {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-pill { border-radius: 999px; font-size: 0.79rem; padding: 5px 12px; }
+    .filter-pill.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 0.73rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; background: var(--surface-alt); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafcfc; }
+    .sub { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .prio-low { background: #f1f5f9; color: #475569; }
+    .prio-normal { background: var(--accent-soft); color: var(--accent); }
+    .prio-high { background: var(--warn-bg); color: var(--warn); }
+    .prio-critical { background: var(--danger-bg); color: var(--danger); }
+    .status-awaiting_review { background: var(--warn-bg); color: var(--warn); }
+    .status-approved { background: var(--purple-bg); color: var(--purple); }
+    .status-assigned, .status-in_progress { background: var(--primary-soft); color: var(--primary); }
+    .status-completed, .status-rejected { background: #f1f5f9; color: #475569; }
+    .status-triage_pending { background: #fef9c3; color: #854d0e; }
+
+    .machines-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; }
+    .machine-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .machine-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+    .metric-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .metric-box span { display: block; font-size: 0.74rem; color: var(--muted); }
+    .metric-box strong { font-size: 1.2rem; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 20, 0.48);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 14px; width: 100%; max-width: 580px;
+      max-height: 90vh; overflow-y: auto; padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h2 { margin: 0; font-size: 1.15rem; }
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; background: #0f1f1c; color: #fff;
+      padding: 12px 18px; border-radius: 10px; font-size: 0.85rem; font-weight: 500;
+      display: none; z-index: 100; box-shadow: var(--shadow-md);
+    }
+    .empty { padding: 34px 16px; text-align: center; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <aside>
+    <div>
+      <div class="brand">
+        <div class="brand-logo">SM</div>
+        <div class="brand-text">
+          <strong>SmartMaintain</strong>
+          <span>Maintenance workspace</span>
+        </div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav id="sidebarNav">
+        <button type="button" class="nav-btn active" data-view="overview">
+          <span class="nav-left">📊 Overview</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="report">
+          <span class="nav-left">➕ Report issue</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="review">
+          <span class="nav-left">📋 Review queue</span>
+          <span class="nav-pill" id="navReviewCount">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="orders">
+          <span class="nav-left">🔧 Work orders</span>
+          <span class="nav-pill" id="navOrdersCount">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="machines">
+          <span class="nav-left">⚙️ Machines</span>
+        </button>
+      </nav>
+    </div>
+
+    <button type="button" class="conn-box" id="openConnBtn">
+      <div class="conn-box-top">
+        <span>Connection</span>
+        <span class="dot" id="connDot"></span>
+      </div>
+      <small id="connSubLabel">Demo workspace (click to connect)</small>
+    </button>
+  </aside>
+
+  <div class="workspace">
+    <div class="topbar">
+      <div class="breadcrumb">Workspace / <strong id="crumbTitle">Overview</strong></div>
+      <div class="top-actions">
+        <span class="mode-badge" id="modeBadge">Demo mode</span>
+        <button type="button" id="refreshBtn">↻ Refresh</button>
+        <button type="button" class="primary" data-jump="report">+ Report issue</button>
+      </div>
+    </div>
+
+    <main>
+      <!-- VIEW 1: OVERVIEW + GRAPHS -->
+      <section id="view-overview">
+        <div class="page-head">
+          <div>
+            <h1>Operations &amp; telemetry overview</h1>
+            <p>Live sensor trends, triage queue metrics, and technician workload distribution.</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Awaiting review</span><span>🕒</span></div>
+            <div class="kpi-val" id="kpiReview">0</div>
+            <div class="kpi-sub">Needs supervisor approval</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Awaiting technician</span><span>📥</span></div>
+            <div class="kpi-val" id="kpiQueued">0</div>
+            <div class="kpi-sub">Queued for 5-min dispatch</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Assigned orders</span><span>🛠️</span></div>
+            <div class="kpi-val" id="kpiAssigned">0</div>
+            <div class="kpi-sub">Active SLA tracking</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Monitored assets</span><span>📡</span></div>
+            <div class="kpi-val" id="kpiMachines">0</div>
+            <div class="kpi-sub">Streaming temperature &amp; vibration</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Sensor Telemetry Trend</h2>
+                <span>Recent temperature (°C) &amp; vibration (mm/s)</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <select id="chartMachineSelect" style="padding:5px 9px; border-radius:7px; border:1px solid var(--border); font-size:0.82rem;"></select>
+                <div class="chart-legend">
+                  <span><i class="legend-dot" style="background:#0f766e;"></i>Temp (°C)</span>
+                  <span><i class="legend-dot" style="background:#0284c7;"></i>Vibration (×10)</span>
+                </div>
+              </div>
+            </div>
+            <div class="svg-box" id="overviewChartBox"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Reports by Priority</h2>
+                <span>Active &amp; historical breakdown</span>
+              </div>
+            </div>
+            <div class="bar-list" id="priorityBarsBox"></div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="toolbar">
+            <strong>Recent maintenance reports</strong>
+            <button type="button" data-jump="review">Open full review queue →</button>
+          </div>
+          <div id="overviewRecentTable"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: REPORT AN ISSUE -->
+      <section id="view-report" style="display:none;">
+        <div class="page-head">
+          <div>
+            <h1>Report an issue</h1>
+            <p>Select affected parts and specify the expected quantity needed per part.</p>
+          </div>
+        </div>
+
+        <div class="report-grid">
+          <div class="card">
+            <h2 style="margin:0 0 4px; font-size:1.1rem;">Issue details</h2>
+            <p style="margin:0 0 16px; font-size:0.82rem; color:var(--muted);">All fields are required unless marked optional.</p>
+
+            <div class="sec-divider" style="margin-top:0; padding-top:0; border-top:none;">1. Location &amp; affected parts</div>
+            <div class="form-3col">
+              <div class="field">
+                <label>Building</label>
+                <select id="repBuilding"></select>
+              </div>
+              <div class="field">
+                <label>Machine</label>
+                <select id="repMachine"></select>
+              </div>
+              <div class="field">
+                <label>Affected parts</label>
+                <div class="multi-wrap" id="multiWrap">
+                  <button type="button" class="multi-trigger" id="multiTriggerBtn">
+                    <span id="multiTriggerLabel">Select parts</span>
+                    <span>▾</span>
+                  </button>
+                  <div class="multi-menu" id="multiMenu"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sec-divider">2. Severity &amp; expected quantity per part</div>
+            <p style="margin:-6px 0 10px; font-size:0.8rem; color:var(--muted);">
+              Set the severity and expected replacement quantity for each selected part so inventory updates accurately after repair completion.
+            </p>
+            <div class="selected-parts-box" id="selectedPartsContainer"></div>
+            <div style="font-size:0.76rem; color:var(--muted); margin-top:6px;" id="selectedPartsSummary">No parts selected</div>
+
+            <div class="sec-divider">3. Observations &amp; priority</div>
+            <div class="field" style="max-width:240px;">
+              <label>Overall priority</label>
+              <select id="repPriority">
+                <option value="low">Low</option>
+                <option value="normal" selected>Normal</option>
+                <option value="high">High</option>
+                <option value="critical">Critical</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Description</label>
+              <textarea id="repDesc" rows="4" placeholder="Describe what you noticed overall and when it started (minimum 10 characters)..."></textarea>
+            </div>
+            <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; cursor:pointer; margin-bottom:20px;">
+              <input type="checkbox" id="repManual" style="width:auto; accent-color:var(--primary);" />
+              <span>Look up manual guidance <span style="color:var(--muted);">(optional)</span></span>
+            </label>
+
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+              <button type="button" id="clearFormBtn">Clear form</button>
+              <button type="button" class="primary" id="submitReportBtn">→ Submit report</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin:0 0 12px; font-size:1.05rem;">After you submit</h2>
+            <div style="display:flex; flex-direction:column; gap:14px; font-size:0.84rem;">
+              <div><strong>1. Supervisor review</strong><span class="sub">Your report and expected part quantities join the review queue.</span></div>
+              <div><strong>2. Technician assignment</strong><span class="sub">Approved reports dispatch to an available technician with open capacity.</span></div>
+              <div><strong>3. Repair completion &amp; stock update</strong><span class="sub">Technician logs actual parts used in Work orders to reconcile inventory automatically.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: REVIEW QUEUE -->
+      <section id="view-review" style="display:none;">
+        <div class="page-head">
+          <div>
+            <h1>Review queue</h1>
+            <p>Inspect reported issues, expected part quantities, and approve or reject reports.</p>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="toolbar">
+            <div class="filter-group" id="reviewFilters">
+              <button type="button" class="filter-pill active" data-filter="all">All reports</button>
+              <button type="button" class="filter-pill" data-filter="awaiting_review">Awaiting review</button>
+              <button type="button" class="filter-pill" data-filter="approved">Awaiting technician</button>
+              <button type="button" class="filter-pill" data-filter="decided">Assigned / Decided</button>
+            </div>
+            <input type="text" id="searchInput" placeholder="Search issues or machines..." style="padding:6px 12px; border:1px solid var(--border); border-radius:8px; font-size:0.84rem;" />
+          </div>
+          <div id="reviewTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: WORK ORDERS -->
+      <section id="view-orders" style="display:none;">
+        <div class="page-head">
+          <div>
+            <h1>Work orders &amp; technician repair log</h1>
+            <p>Acknowledge assignments and submit completed repairs with actual parts used to reconcile inventory.</p>
+          </div>
+          <button type="button" class="primary" id="openManualRepairBtn">+ Log repair completion</button>
+        </div>
+        <div class="table-card">
+          <div id="ordersTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: MACHINES -->
+      <section id="view-machines" style="display:none;">
+        <div class="page-head">
+          <div>
+            <h1>Machines &amp; live telemetry</h1>
+            <p>Real-time temperature and vibration history per asset.</p>
+          </div>
+        </div>
+        <div class="machines-grid" id="machinesGridWrap"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Connection Modal -->
+  <div class="modal-backdrop" id="connectModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Connect your n8n workflow</h2>
+        <button type="button" data-close="connectModal">✕</button>
+      </div>
+      <div class="field">
+        <label>n8n Production Form URL</label>
+        <input id="cfgFormUrl" type="url" placeholder="https://zeinafathyyy.app.n8n.cloud/form/smartmaintain-issue" />
+      </div>
+      <div class="field">
+        <label>Operations access key (X-SmartMaintain-Key)</label>
+        <input id="cfgApiKey" type="password" placeholder="Enter your X-SmartMaintain-Key value" />
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:16px;">
+        <button type="button" id="useDemoBtn">Use sample demo data</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" data-close="connectModal">Cancel</button>
+          <button type="button" class="primary" id="saveConnBtn">Connect live</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inspect / Review Modal -->
+  <div class="modal-backdrop" id="reviewModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="revModalTitle">Inspect report</h2>
+        <button type="button" data-close="reviewModal">✕</button>
+      </div>
+      <div id="revModalBody" style="font-size:0.88rem; margin-bottom:14px;"></div>
+      <div class="field">
+        <label>Reviewer name</label>
+        <input id="revReviewer" type="text" value="Operations Supervisor" />
+      </div>
+      <div class="field">
+        <label>Review note (optional)</label>
+        <input id="revNote" type="text" placeholder="Add approval or rejection notes..." />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;" id="revModalActions"></div>
+    </div>
+  </div>
+
+  <!-- Technician Repair Completion Modal (WF-06) -->
+  <div class="modal-backdrop" id="repairModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Submit Repair Completion &amp; Parts Used</h2>
+        <button type="button" data-close="repairModal">✕</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--muted); margin:-6px 0 14px;">
+        Record what was repaired and the exact quantity of each part actually consumed (set to 0 if a reserved part was not needed).
+      </p>
+
+      <div class="form-2col">
+        <div class="field">
+          <label>Work Order ID</label>
+          <input id="repWoId" type="text" placeholder="WO-..." />
+        </div>
+        <div class="field">
+          <label>Technician Name</label>
+          <input id="repTechName" type="text" placeholder="Technician name" />
+        </div>
+      </div>
+
+      <div class="form-2col">
+        <div class="field">
+          <label>Repair Status</label>
+          <select id="repOutcomeStatus">
+            <option value="Completed" selected>Completed</option>
+            <option value="Not Completed">Not Completed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Completion Date</label>
+          <input id="repCompDate" type="date" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Parts Actually Used (adjust actual quantities)</label>
+        <div class="selected-parts-box" id="repairUsedPartsList"></div>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <input id="extraPartIdInput" type="text" placeholder="Add extra Part ID (e.g. SEAL)" style="flex:1; padding:7px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.83rem;" />
+          <button type="button" id="addExtraPartBtn">+ Add part</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Repair Description (what was fixed)</label>
+        <textarea id="repWorkNotes" rows="3" placeholder="Describe the root cause found, replacement steps performed, and post-repair test results..."></textarea>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+        <button type="button" data-close="repairModal">Cancel</button>
+        <button type="button" class="primary" id="submitRepairBtn">✓ Submit &amp; Reconcile Stock</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_FORM_URL = "https://zeinafathyyy.app.n8n.cloud/form/smartmaintain-issue";
+
+    const DEMO_CATALOG = [
+      {
+        id: "B-A",
+        name: "Building A · Utilities",
+        machines: [
+          {
+            id: "PUMP-01",
+            name: "Cooling water pump",
+            kind: "Centrifugal Pump",
+            model: "Grundfos CR-45",
+            parts: [
+              { id: "SEAL", name: "Mechanical seal" },
+              { id: "IMPELLER", name: "Impeller" },
+              { id: "BEARING", name: "Bearing assembly" },
+              { id: "SENSOR", name: "Pressure/Temp sensor" }
+            ]
+          },
+          {
+            id: "MOTOR-02",
+            name: "Ventilation motor",
+            kind: "Induction Motor",
+            model: "Siemens 1LE1",
+            parts: [
+              { id: "FAN", name: "Cooling fan" },
+              { id: "WINDING", name: "Stator winding" },
+              { id: "BEARING", name: "Bearing assembly" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "B-B",
+        name: "Building B · Production",
+        machines: [
+          {
+            id: "CONVEYOR-03",
+            name: "Packaging conveyor",
+            kind: "Belt Conveyor",
+            model: "Dorner 2200",
+            parts: [
+              { id: "BELT", name: "Conveyor belt" },
+              { id: "ROLLER", name: "Drive roller" },
+              { id: "SENSOR", name: "Optical line sensor" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    function generateDemoSamples(baseTemp, baseVib) {
+      const pts = [];
+      const now = Date.now();
+      for (let i = 11; i >= 0; i--) {
+        const t = new Date(now - i * 10 * 60000).toISOString();
+        const spike = i === 2 ? 14 : 0;
+        pts.push({
+          at: t,
+          temperature: +(baseTemp + Math.sin(i) * 3.5 + spike).toFixed(1),
+          vibration: +(baseVib + Math.cos(i) * 0.6 + (spike ? 2.8 : 0)).toFixed(2)
+        });
+      }
+      return pts;
+    }
+
+    function createInitialDemoSnapshot() {
+      return {
+        machines: [
+          { asset_id: "PUMP-01", name: "Cooling water pump", kind: "Pump", model: "Grundfos CR-45", building_id: "B-A", building_name: "Building A · Utilities", samples: generateDemoSamples(72, 3.1) },
+          { asset_id: "MOTOR-02", name: "Ventilation motor", kind: "Motor", model: "Siemens 1LE1", building_id: "B-A", building_name: "Building A · Utilities", samples: generateDemoSamples(66, 2.4) },
+          { asset_id: "CONVEYOR-03", name: "Packaging conveyor", kind: "Conveyor", model: "Dorner 2200", building_id: "B-B", building_name: "Building B · Production", samples: generateDemoSamples(58, 2.0) }
+        ],
+        issues: [
+          {
+            issue_id: "ISS-DEMO-104",
+            asset_id: "PUMP-01",
+            asset_name: "Cooling water pump",
+            building_id: "B-A",
+            building_name: "Building A · Utilities",
+            part_id: "SEAL,BEARING",
+            part_name: "Mechanical seal, Bearing assembly",
+            parts_detail: [
+              { part_id: "SEAL", part_name: "Mechanical seal", severity: "high", expected_qty: 2 },
+              { part_id: "BEARING", part_name: "Bearing assembly", severity: "normal", expected_qty: 1 }
+            ],
+            description: "Coolant weeping near shaft housing with elevated bearing hum during peak load.",
+            priority: "high",
+            status: "awaiting_review",
+            created_at: new Date(Date.now() - 25 * 60000).toISOString(),
+            analysis_json: { issue_summary: "Likely mechanical seal wear accompanied by early bearing friction.", confidence_band: "medium" }
+          }
+        ],
+        orders: [
+          {
+            work_order_id: "WO-DEMO-88",
+            issue_id: "ISS-DEMO-103",
+            asset_id: "CONVEYOR-03",
+            asset_name: "Packaging conveyor",
+            building_name: "Building B · Production",
+            part_name: "Drive roller",
+            parts_detail: [{ part_id: "ROLLER", part_name: "Drive roller", severity: "normal", expected_qty: 3 }],
+            priority: "normal",
+            status: "assigned",
+            technician_name: "Mostafa Ali",
+            technician_experience_years: 9,
+            due_at: new Date(Date.now() + 180 * 60000).toISOString(),
+            acknowledged_at: null
+          }
+        ]
+      };
+    }
+
+    const state = {
+      formUrl: localStorage.getItem("sm_form_url") || DEFAULT_FORM_URL,
+      apiKey: localStorage.getItem("sm_api_key") || "",
+      isLive: false,
+      catalog: DEMO_CATALOG,
+      snapshot: createInitialDemoSnapshot(),
+      issueFilter: "all",
+      selectedParts: {},
+      repairParts: [],
+      selectedChartMachine: "PUMP-01"
+    };
+
+    const VIEW_NAMES = {
+      overview: "Overview",
+      report: "Report issue",
+      review: "Review queue",
+      orders: "Work orders",
+      machines: "Machines"
+    };
+
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function isActiveOrderStatus(s) {
+      const v = String(s || "").toLowerCase();
+      return v === "assigned" || v === "in progress" || v === "in_progress";
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => { el.style.display = "none"; }, 4000);
+    }
+
+    function switchView(view) {
+      document.querySelectorAll("#sidebarNav .nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === view);
+      });
+      Object.keys(VIEW_NAMES).forEach(k => {
+        const sec = document.getElementById("view-" + k);
+        if (sec) sec.style.display = k === view ? "block" : "none";
+      });
+      document.getElementById("crumbTitle").textContent = VIEW_NAMES[view] || view;
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function getWebhookBase() {
+      const u = new URL(state.formUrl);
+      return `${u.origin}/webhook/smartmaintain`;
+    }
+
+    async function apiFetch(path, opts = {}) {
+      const headers = { ...(opts.headers || {}) };
+      if (state.apiKey) headers["X-SmartMaintain-Key"] = state.apiKey;
+      if (opts.body && typeof opts.body === "string") headers["Content-Type"] = "application/json";
+      const res = await fetch(`${getWebhookBase()}${path}`, { ...opts, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const errMsg = Array.isArray(data.errors) ? data.errors.join("; ") : (data.message || `HTTP ${res.status}`);
+        throw new Error(errMsg);
+      }
+      return data;
+    }
+
+    function setConnectionUI(live, label) {
+      state.isLive = live;
+      const badge = document.getElementById("modeBadge");
+      const dot = document.getElementById("connDot");
+      const sub = document.getElementById("connSubLabel");
+      badge.textContent = live ? "Live workspace" : "Demo mode";
+      badge.classList.toggle("live", live);
+      dot.classList.toggle("live", live);
+      sub.textContent = label;
+    }
+
+    async function loadAll() {
+      if (!state.apiKey) {
+        setConnectionUI(false, "Demo mode (click to connect n8n)");
+        populateBuildings();
+        renderAll();
+        return;
+      }
+      try {
+        const [cat, dash] = await Promise.all([
+          apiFetch("/catalog"),
+          apiFetch("/dashboard")
+        ]);
+        if (Array.isArray(cat.buildings) && cat.buildings.length) state.catalog = cat.buildings;
+        state.snapshot = dash || { machines: [], issues: [], orders: [] };
+        setConnectionUI(true, "Connected to live n8n");
+        populateBuildings();
+        renderAll();
+      } catch (err) {
+        setConnectionUI(false, "Demo fallback (" + err.message + ")");
+        populateBuildings();
+        renderAll();
+        showToast("Using demo data — check Connection settings to link live n8n.");
+      }
+    }
+
+    function computeCounts() {
+      const issues = state.snapshot.issues || [];
+      const orders = state.snapshot.orders || [];
+      const machines = state.snapshot.machines || [];
+      return {
+        review: issues.filter(i => String(i.status).toLowerCase() === "awaiting_review").length,
+        queued: issues.filter(i => String(i.status).toLowerCase() === "approved").length,
+        assigned: orders.filter(o => isActiveOrderStatus(o.status)).length,
+        machines: machines.length
+      };
+    }
+
+    function renderAll() {
+      const c = computeCounts();
+      document.getElementById("kpiReview").textContent = c.review;
+      document.getElementById("kpiQueued").textContent = c.queued;
+      document.getElementById("kpiAssigned").textContent = c.assigned;
+      document.getElementById("kpiMachines").textContent = c.machines;
+      document.getElementById("navReviewCount").textContent = c.review;
+      document.getElementById("navOrdersCount").textContent = c.assigned;
+
+      renderCharts();
+      renderIssues();
+      renderOrders();
+      renderMachines();
+    }
+
+    function buildTelemetrySVG(samples, height = 210) {
+      if (!Array.isArray(samples) || samples.length < 2) {
+        return `<div class="empty">Waiting for sensor readings...</div>`;
+      }
+      const W = 640, H = height, padL = 38, padR = 16, padT = 18, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxVal = 120;
+
+      const toX = idx => padL + (idx / (samples.length - 1)) * plotW;
+      const toY = val => padT + plotH - (Math.min(maxVal, Math.max(0, val)) / maxVal) * plotH;
+
+      const tempPts = samples.map((s, i) => `${toX(i).toFixed(1)},${toY(Number(s.temperature || 0)).toFixed(1)}`).join(" ");
+      const vibPts = samples.map((s, i) => `${toX(i).toFixed(1)},${toY(Number(s.vibration || 0) * 10).toFixed(1)}`).join(" ");
+      const areaPts = `${padL},${padT + plotH} ${tempPts} ${padL + plotW},${padT + plotH}`;
+      const limitY = toY(90).toFixed(1);
+
+      const gridLines = [0, 30, 60, 90, 120].map(v => {
+        const y = toY(v).toFixed(1);
+        return `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e6ecea" stroke-width="1" />
+          <text x="${padL - 6}" y="${Number(y) + 4}" text-anchor="end" font-size="10" fill="#6b7d79">${v}</text>
+        `;
+      }).join("");
+
+      const dots = samples.map((s, i) => {
+        const cx = toX(i).toFixed(1);
+        const cyT = toY(Number(s.temperature || 0)).toFixed(1);
+        const cyV = toY(Number(s.vibration || 0) * 10).toFixed(1);
+        const timeStr = new Date(s.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        return `
+          <circle cx="${cx}" cy="${cyT}" r="3.5" fill="#0f766e">
+            <title>${timeStr} — Temp: ${s.temperature}°C | Vib: ${s.vibration} mm/s</title>
+          </circle>
+          <circle cx="${cx}" cy="${cyV}" r="3" fill="#0284c7">
+            <title>${timeStr} — Vibration: ${s.vibration} mm/s</title>
+          </circle>
+        `;
+      }).join("");
+
+      const firstTime = new Date(samples[0].at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const lastTime = new Date(samples[samples.length - 1].at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="tempGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0f766e" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#0f766e" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          <line x1="${padL}" y1="${limitY}" x2="${W - padR}" y2="${limitY}" stroke="#ef4444" stroke-dasharray="4 4" stroke-width="1.2" />
+          <text x="${W - padR}" y="${Number(limitY) - 4}" text-anchor="end" font-size="9.5" fill="#dc2626">Alert limit (90°C)</text>
+          <polygon points="${areaPts}" fill="url(#tempGrad)" />
+          <polyline fill="none" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${tempPts}" />
+          <polyline fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round" points="${vibPts}" />
+          ${dots}
+          <text x="${padL}" y="${H - 6}" font-size="10" fill="#6b7d79">${firstTime}</text>
+          <text x="${W - padR}" y="${H - 6}" text-anchor="end" font-size="10" fill="#6b7d79">${lastTime}</text>
+        </svg>
+      `;
+    }
+
+    function renderCharts() {
+      const machines = state.snapshot.machines || [];
+      const sel = document.getElementById("chartMachineSelect");
+      if (machines.length) {
+        if (!machines.some(m => m.asset_id === state.selectedChartMachine)) {
+          state.selectedChartMachine = machines[0].asset_id;
+        }
+        sel.innerHTML = machines.map(m =>
+          `<option value="${esc(m.asset_id)}" ${m.asset_id === state.selectedChartMachine ? "selected" : ""}>${esc(m.name)} (${esc(m.asset_id)})</option>`
+        ).join("");
+        const activeM = machines.find(m => m.asset_id === state.selectedChartMachine) || machines[0];
+        document.getElementById("overviewChartBox").innerHTML = buildTelemetrySVG(activeM.samples, 215);
+      } else {
+        sel.innerHTML = "";
+        document.getElementById("overviewChartBox").innerHTML = `<div class="empty">No active machines found.</div>`;
+      }
+
+      const issues = state.snapshot.issues || [];
+      const total = Math.max(1, issues.length);
+      const groups = [
+        { key: "critical", label: "Critical", color: "#dc2626" },
+        { key: "high", label: "High", color: "#d97706" },
+        { key: "normal", label: "Normal", color: "#0284c7" },
+        { key: "low", label: "Low", color: "#64748b" }
+      ];
+      document.getElementById("priorityBarsBox").innerHTML = groups.map(g => {
+        const count = issues.filter(i => (i.priority || "normal") === g.key).length;
+        const pct = Math.round((count / total) * 100);
+        return `
+          <div>
+            <div class="bar-row-head">
+              <span>${g.label}</span>
+              <span>${count} (${issues.length ? pct : 0}%)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${issues.length ? pct : 0}%; background:${g.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function formatPartsWithQty(item) {
+      if (Array.isArray(item.parts_detail) && item.parts_detail.length) {
+        return item.parts_detail.map(p => `${p.part_name || p.part_id} (x${p.expected_qty || 1})`).join(", ");
+      }
+      return item.part_name || item.part_id || "General";
+    }
+
+    function formatStatus(s) {
+      const norm = String(s || "").toLowerCase().replace(/\s+/g, "_");
+      const m = {
+        triage_pending: "In triage",
+        awaiting_review: "Awaiting review",
+        approved: "Awaiting technician",
+        assigned: "Assigned",
+        in_progress: "In progress",
+        completed: "Completed",
+        rejected: "Rejected"
+      };
+      return m[norm] || s;
+    }
+
+    function statusClass(s) {
+      return "status-" + String(s || "").toLowerCase().replace(/\s+/g, "_");
+    }
+
+    function formatDate(d) {
+      if (!d) return "—";
+      const dt = new Date(d);
+      return isNaN(dt) ? d : dt.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function buildIssuesTableHTML(list) {
+      if (!list.length) return `<div class="empty">No matching reports found.</div>`;
+      return `
+        <table>
+          <thead>
+            <tr>
+              <th>Issue</th>
+              <th>Location &amp; Expected Parts</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Reported</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(i => `
+              <tr>
+                <td>
+                  <strong>${esc((i.description || "").slice(0, 62))}${(i.description || "").length > 62 ? "..." : ""}</strong>
+                  <span class="sub">${esc(i.issue_id)}</span>
+                </td>
+                <td>
+                  <strong>${esc(i.asset_name || i.asset_id)}</strong>
+                  <span class="sub">${esc(i.building_name || i.building_id)} · ${esc(formatPartsWithQty(i))}</span>
+                </td>
+                <td><span class="badge prio-${esc(i.priority)}">${esc(i.priority)}</span></td>
+                <td><span class="badge ${statusClass(i.status)}">${formatStatus(i.status)}</span></td>
+                <td><span class="sub">${formatDate(i.created_at)}</span></td>
+                <td><button type="button" class="inspect-issue-btn" data-issue-id="${esc(i.issue_id)}">Inspect</button></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderIssues() {
+      const all = state.snapshot.issues || [];
+      document.getElementById("overviewRecentTable").innerHTML = buildIssuesTableHTML(all.slice(0, 5));
+
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      let list = all;
+      if (state.issueFilter === "awaiting_review") list = list.filter(i => String(i.status).toLowerCase() === "awaiting_review");
+      else if (state.issueFilter === "approved") list = list.filter(i => String(i.status).toLowerCase() === "approved");
+      else if (state.issueFilter === "decided") list = list.filter(i => !["awaiting_review", "approved", "triage_pending"].includes(String(i.status).toLowerCase()));
+      if (q) {
+        list = list.filter(i =>
+          (i.description || "").toLowerCase().includes(q) ||
+          (i.issue_id || "").toLowerCase().includes(q) ||
+          (i.asset_name || i.asset_id || "").toLowerCase().includes(q)
+        );
+      }
+      document.getElementById("reviewTableWrap").innerHTML = buildIssuesTableHTML(list);
+    }
+
+    function renderOrders() {
+      const list = state.snapshot.orders || [];
+      const wrap = document.getElementById("ordersTableWrap");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty">No work orders yet.</div>`;
+        return;
+      }
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Work order</th>
+              <th>Machine &amp; Expected Parts</th>
+              <th>Technician</th>
+              <th>Status</th>
+              <th>Due (UTC)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(w => {
+              const active = isActiveOrderStatus(w.status);
+              return `
+                <tr>
+                  <td><strong>${esc(w.work_order_id)}</strong><span class="sub">${esc(w.issue_id)}</span></td>
+                  <td><strong>${esc(w.asset_name || w.asset_id)}</strong><span class="sub">${esc(w.building_name || "")} · ${esc(formatPartsWithQty(w))}</span></td>
+                  <td><strong>${esc(w.technician_name || "Unassigned")}</strong><span class="sub">${w.technician_experience_years || 0} yrs exp</span></td>
+                  <td><span class="badge ${statusClass(w.status)}">${formatStatus(w.status)}</span></td>
+                  <td><span class="sub">${formatDate(w.due_at)}</span></td>
+                  <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                    ${active && !w.acknowledged_at ? `<button type="button" class="wo-ack-btn" data-wo-id="${esc(w.work_order_id)}">Acknowledge</button>` : ""}
+                    ${active ? `<button type="button" class="primary open-repair-btn" data-wo-id="${esc(w.work_order_id)}">Complete &amp; Log Parts</button>` : "—"}
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderMachines() {
+      const list = state.snapshot.machines || [];
+      const wrap = document.getElementById("machinesGridWrap");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty">No active machines found.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(m => {
+        const samples = m.samples || [];
+        const latest = samples.length ? samples[samples.length - 1] : null;
+        return `
+          <div class="machine-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <div>
+                <h3 style="margin:0;">${esc(m.name)}</h3>
+                <span class="sub">${esc(m.asset_id)} · ${esc(m.building_name || m.building_id)}</span>
+              </div>
+              <span class="badge ${latest && Number(latest.temperature) > 90 ? "prio-critical" : "status-assigned"}">
+                ${latest && Number(latest.temperature) > 90 ? "High Temp" : "Online"}
+              </span>
+            </div>
+            <div class="machine-metrics">
+              <div class="metric-box"><span>Temperature</span><strong>${latest ? latest.temperature + " °C" : "—"}</strong></div>
+              <div class="metric-box"><span>Vibration</span><strong>${latest ? latest.vibration + " mm/s" : "—"}</strong></div>
+            </div>
+            <div class="svg-box">${buildTelemetrySVG(samples, 130)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* Report Issue Multi-Part Expected Quantity Builder */
+    function populateBuildings() {
+      const bSel = document.getElementById("repBuilding");
+      const current = bSel.value;
+      bSel.innerHTML = `<option value="">Select building</option>` +
+        state.catalog.map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join("");
+      if (current && state.catalog.some(b => b.id === current)) bSel.value = current;
+      onBuildingChange();
+    }
+
+    function onBuildingChange() {
+      const bId = document.getElementById("repBuilding").value;
+      const bObj = state.catalog.find(b => b.id === bId);
+      const mSel = document.getElementById("repMachine");
+      const machines = bObj ? bObj.machines : [];
+      mSel.innerHTML = `<option value="">Select machine</option>` +
+        machines.map(m => `<option value="${esc(m.id)}">${esc(m.name)} (${esc(m.id)})</option>`).join("");
+      onMachineChange();
+    }
+
+    function onMachineChange() {
+      state.selectedParts = {};
+      const bId = document.getElementById("repBuilding").value;
+      const mId = document.getElementById("repMachine").value;
+      const bObj = state.catalog.find(b => b.id === bId);
+      const mObj = bObj ? bObj.machines.find(m => m.id === mId) : null;
+      const menu = document.getElementById("multiMenu");
+      const parts = mObj ? mObj.parts : [];
+
+      if (!parts.length) {
+        menu.innerHTML = `<div style="padding:8px; font-size:0.82rem; color:var(--muted);">Select a building and machine first.</div>`;
+      } else {
+        menu.innerHTML = parts.map(p => `
+          <label class="check-row">
+            <input type="checkbox" class="part-checkbox" value="${esc(p.id)}" data-part-name="${esc(p.name)}" />
+            <span>${esc(p.name)}</span>
+          </label>
+        `).join("");
+      }
+      renderSelectedPartsBox();
+    }
+
+    function renderSelectedPartsBox() {
+      const ids = Object.keys(state.selectedParts);
+      const container = document.getElementById("selectedPartsContainer");
+      const summary = document.getElementById("selectedPartsSummary");
+      const trigLabel = document.getElementById("multiTriggerLabel");
+
+      if (!ids.length) {
+        trigLabel.textContent = "Select parts";
+        summary.textContent = "No parts selected";
+        container.innerHTML = `<div style="font-size:0.83rem; color:var(--muted);">No parts selected yet. Open the Affected parts dropdown and tick one or more.</div>`;
+        return;
+      }
+
+      const totalQty = ids.reduce((acc, id) => acc + (state.selectedParts[id].expected_qty || 1), 0);
+      trigLabel.textContent = `${ids.length} part${ids.length > 1 ? "s" : ""} selected`;
+      summary.textContent = `${ids.length} part${ids.length > 1 ? "s" : ""} selected · Total expected units: ${totalQty}`;
+
+      container.innerHTML = ids.map(id => {
+        const p = state.selectedParts[id];
+        return `
+          <div class="part-item-card" data-part-id="${esc(id)}">
+            <div class="part-item-title">
+              <strong>${esc(p.part_name)}</strong>
+              <small>${esc(id)}</small>
+            </div>
+            <div class="part-item-controls">
+              <div class="ctrl-group">
+                <span>Severity</span>
+                <select class="part-sev-select" data-part-id="${esc(id)}">
+                  <option value="low" ${p.severity === "low" ? "selected" : ""}>Low</option>
+                  <option value="normal" ${p.severity === "normal" ? "selected" : ""}>Normal</option>
+                  <option value="high" ${p.severity === "high" ? "selected" : ""}>High</option>
+                  <option value="critical" ${p.severity === "critical" ? "selected" : ""}>Critical</option>
+                </select>
+              </div>
+              <div class="ctrl-group">
+                <span>Expected qty</span>
+                <div class="qty-stepper">
+                  <button type="button" class="qty-dec-btn" data-part-id="${esc(id)}">−</button>
+                  <input type="number" class="qty-num-input" data-part-id="${esc(id)}" min="1" max="999" value="${p.expected_qty}" />
+                  <button type="button" class="qty-inc-btn" data-part-id="${esc(id)}">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function clearForm() {
+      document.getElementById("repBuilding").value = "";
+      onBuildingChange();
+      document.getElementById("repPriority").value = "normal";
+      document.getElementById("repDesc").value = "";
+      document.getElementById("repManual").checked = false;
+    }
+
+    async function handleSubmitReport() {
+      const building_id = document.getElementById("repBuilding").value;
+      const asset_id = document.getElementById("repMachine").value;
+      const parts_detail = Object.values(state.selectedParts).map(p => ({
+        part_id: p.part_id,
+        part_name: p.part_name,
+        severity: p.severity,
+        expected_qty: Math.max(1, parseInt(p.expected_qty, 10) || 1)
+      }));
+      const part_ids = parts_detail.map(p => p.part_id);
+      const priority = document.getElementById("repPriority").value;
+      const needs_manual = document.getElementById("repManual").checked ? "yes" : "no";
+      const description = document.getElementById("repDesc").value.trim();
+
+      if (!building_id || !asset_id) return showToast("Please select a building and machine.");
+      if (!part_ids.length) return showToast("Please select at least one affected part.");
+      if (description.length < 10) return showToast("Description must be at least 10 characters.");
+
+      const btn = document.getElementById("submitReportBtn");
+      btn.disabled = true;
+
+      const event_id = "WEB-" + (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "").slice(0, 24) : String(Date.now()));
+      const payload = {
+        event_type: "issue.created",
+        event_id,
+        building_id,
+        asset_id,
+        part_ids,
+        part_id: part_ids.join(","),
+        parts_detail,
+        priority,
+        needs_manual,
+        description
+      };
+
+      try {
+        if (state.isLive) {
+          await apiFetch("/dashboard-report", { method: "POST", body: JSON.stringify(payload) });
+          await loadAll();
+        } else {
+          const bObj = state.catalog.find(b => b.id === building_id);
+          const mObj = bObj ? bObj.machines.find(m => m.id === asset_id) : null;
+          state.snapshot.issues.unshift({
+            issue_id: "ISS-" + event_id.slice(0, 12),
+            asset_id,
+            asset_name: mObj ? mObj.name : asset_id,
+            building_id,
+            building_name: bObj ? bObj.name : building_id,
+            part_id: part_ids.join(","),
+            part_name: parts_detail.map(p => p.part_name).join(", "),
+            parts_detail,
+            description,
+            priority,
+            status: "awaiting_review",
+            created_at: new Date().toISOString()
+          });
+          renderAll();
+        }
+        clearForm();
+        switchView("review");
+        showToast("Issue submitted with expected part quantities.");
+      } catch (err) {
+        showToast("Submit error: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* Inspect / Review Modal */
+    function openIssueModal(issueId) {
+      const issue = (state.snapshot.issues || []).find(i => i.issue_id === issueId);
+      if (!issue) return;
+      document.getElementById("revModalTitle").textContent = `${issue.issue_id} — ${issue.asset_name || issue.asset_id}`;
+      document.getElementById("revModalBody").innerHTML = `
+        <p><strong>Building:</strong> ${esc(issue.building_name || issue.building_id)}</p>
+        <p><strong>Expected Parts:</strong> ${esc(formatPartsWithQty(issue))}</p>
+        <p><strong>Priority:</strong> ${esc(issue.priority)} · <strong>Status:</strong> ${formatStatus(issue.status)}</p>
+        <p><strong>Description:</strong> ${esc(issue.description)}</p>
+      `;
+      const actions = document.getElementById("revModalActions");
+      if (String(issue.status).toLowerCase() === "awaiting_review") {
+        actions.innerHTML = `
+          <button type="button" data-close="reviewModal">Close</button>
+          <button type="button" class="danger" id="rejectIssueBtn" data-id="${esc(issue.issue_id)}">Reject</button>
+          <button type="button" class="primary" id="approveIssueBtn" data-id="${esc(issue.issue_id)}">Approve &amp; Dispatch</button>
+        `;
+      } else {
+        actions.innerHTML = `<button type="button" data-close="reviewModal">Close</button>`;
+      }
+      openModal("reviewModal");
+    }
+
+    async function decideIssue(issueId, decision) {
+      const reviewer = document.getElementById("revReviewer").value.trim() || "Supervisor";
+      const note = document.getElementById("revNote").value.trim();
+      try {
+        if (state.isLive) {
+          await apiFetch("/review", {
+            method: "POST",
+            body: JSON.stringify({ issue_id: issueId, decision, reviewer, note })
+          });
+          await loadAll();
+        } else {
+          const item = state.snapshot.issues.find(i => i.issue_id === issueId);
+          if (item) item.status = decision === "approve" ? "approved" : "rejected";
+          renderAll();
+        }
+        closeModal("reviewModal");
+        showToast(`Issue ${decision === "approve" ? "approved" : "rejected"}.`);
+      } catch (err) {
+        showToast("Decision error: " + err.message);
+      }
+    }
+
+    async function acknowledgeOrder(woId) {
+      try {
+        if (state.isLive) {
+          await apiFetch("/work-order", {
+            method: "POST",
+            body: JSON.stringify({ work_order_id: woId, action: "acknowledge", reviewer: "Technician" })
+          });
+          await loadAll();
+        } else {
+          const wo = state.snapshot.orders.find(o => o.work_order_id === woId);
+          if (wo) wo.acknowledged_at = new Date().toISOString();
+          renderAll();
+        }
+        showToast(`Work order ${woId} acknowledged.`);
+      } catch (err) {
+        showToast("Acknowledge error: " + err.message);
+      }
+    }
+
+    /* Technician Repair Completion Modal (WF-06) */
+    function openRepairModal(woId = "") {
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById("repCompDate").value = today;
+      document.getElementById("repOutcomeStatus").value = "Completed";
+      document.getElementById("repWorkNotes").value = "";
+      document.getElementById("extraPartIdInput").value = "";
+
+      const wo = (state.snapshot.orders || []).find(o => o.work_order_id === woId);
+      document.getElementById("repWoId").value = wo ? wo.work_order_id : woId;
+      document.getElementById("repTechName").value = wo ? (wo.technician_name || "") : "";
+
+      if (wo && Array.isArray(wo.parts_detail) && wo.parts_detail.length) {
+        state.repairParts = wo.parts_detail.map(p => ({
+          part_id: String(p.part_id || "").toUpperCase(),
+          part_name: p.part_name || p.part_id,
+          expected_qty: Number(p.expected_qty || 1),
+          actual_qty: Number(p.expected_qty || 1)
+        }));
+      } else if (wo && wo.part_id) {
+        state.repairParts = String(wo.part_id).split(",").map(s => s.trim().toUpperCase()).filter(Boolean).map(pid => ({
+          part_id: pid,
+          part_name: pid,
+          expected_qty: 1,
+          actual_qty: 1
+        }));
+      } else {
+        state.repairParts = [];
+      }
+
+      renderRepairPartsList();
+      openModal("repairModal");
+    }
+
+    function renderRepairPartsList() {
+      const box = document.getElementById("repairUsedPartsList");
+      if (!state.repairParts.length) {
+        box.innerHTML = `<div style="font-size:0.82rem; color:var(--muted);">No parts listed. Add any Part ID used below or submit with 0 parts if none were required.</div>`;
+        return;
+      }
+      box.innerHTML = state.repairParts.map((p, idx) => `
+        <div class="part-item-card">
+          <div class="part-item-title">
+            <strong>${esc(p.part_name)} (${esc(p.part_id)})</strong>
+            <small>Reserved / Expected: ${p.expected_qty}</small>
+          </div>
+          <div class="part-item-controls">
+            <div class="ctrl-group">
+              <span>Actual qty used</span>
+              <div class="qty-stepper">
+                <button type="button" class="rep-qty-dec" data-idx="${idx}">−</button>
+                <input type="number" class="rep-qty-input" data-idx="${idx}" min="0" max="999" value="${p.actual_qty}" />
+                <button type="button" class="rep-qty-inc" data-idx="${idx}">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function handleSubmitRepair() {
+      const work_order_id = document.getElementById("repWoId").value.trim().toUpperCase();
+      const technician_name = document.getElementById("repTechName").value.trim();
+      const repair_status = document.getElementById("repOutcomeStatus").value;
+      const completion_date = document.getElementById("repCompDate").value;
+      const repair_description = document.getElementById("repWorkNotes").value.trim();
+
+      if (!work_order_id) return showToast("Work Order ID is required.");
+      if (!technician_name) return showToast("Technician Name is required.");
+      if (!repair_description) return showToast("Please describe what was repaired.");
+      if (repair_status === "Completed" && !completion_date) return showToast("Completion Date is required.");
+
+      const parts_list = state.repairParts
+        .map(p => ({ part_id: p.part_id, qty: Math.max(0, Number(p.actual_qty) || 0) }))
+        .filter(p => p.qty > 0);
+
+      const parts_quantity = parts_list.reduce((s, p) => s + p.qty, 0);
+      const used_parts = parts_list.map(p => `${p.part_id}, ${p.qty}`).join("\n");
+
+      const btn = document.getElementById("submitRepairBtn");
+      btn.disabled = true;
+
+      const payload = {
+        work_order_id,
+        technician_name,
+        repair_status,
+        repair_description,
+        completion_date,
+        used_parts,
+        parts_list,
+        parts_quantity
+      };
+
+      try {
+        if (state.isLive) {
+          const res = await apiFetch("/repair-complete", {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+          await loadAll();
+          const reconciledCount = Array.isArray(res.reconciliation) ? res.reconciliation.length : 0;
+          showToast(`Repair logged (${repair_status})${reconciledCount ? ` · ${reconciledCount} part line(s) reconciled` : ""}.`);
+        } else {
+          const wo = state.snapshot.orders.find(o => o.work_order_id.toUpperCase() === work_order_id);
+          if (wo) wo.status = repair_status === "Completed" ? "Completed" : "In Progress";
+          renderAll();
+          showToast(`Demo: Repair logged (${repair_status}) with ${parts_quantity} part unit(s).`);
+        }
+        closeModal("repairModal");
+      } catch (err) {
+        showToast("Repair submit failed: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* Event Listeners */
+    document.getElementById("sidebarNav").addEventListener("click", e => {
+      const btn = e.target.closest(".nav-btn");
+      if (btn && btn.dataset.view) switchView(btn.dataset.view);
+    });
+
+    document.addEventListener("click", e => {
+      const jump = e.target.closest("[data-jump]");
+      if (jump) switchView(jump.dataset.jump);
+
+      const closeBtn = e.target.closest("[data-close]");
+      if (closeBtn) closeModal(closeBtn.dataset.close);
+
+      const inspectBtn = e.target.closest(".inspect-issue-btn");
+      if (inspectBtn) openIssueModal(inspectBtn.dataset.issueId);
+
+      const ackBtn = e.target.closest(".wo-ack-btn");
+      if (ackBtn) acknowledgeOrder(ackBtn.dataset.woId);
+
+      const openRepBtn = e.target.closest(".open-repair-btn");
+      if (openRepBtn) openRepairModal(openRepBtn.dataset.woId);
+
+      if (e.target.id === "approveIssueBtn") decideIssue(e.target.dataset.id, "approve");
+      if (e.target.id === "rejectIssueBtn") decideIssue(e.target.dataset.id, "reject");
+
+      // Multi-part qty controls (Report Issue)
+      const decBtn = e.target.closest(".qty-dec-btn");
+      if (decBtn) {
+        const id = decBtn.dataset.partId;
+        if (state.selectedParts[id]) {
+          state.selectedParts[id].expected_qty = Math.max(1, (state.selectedParts[id].expected_qty || 1) - 1);
+          renderSelectedPartsBox();
+        }
+      }
+      const incBtn = e.target.closest(".qty-inc-btn");
+      if (incBtn) {
+        const id = incBtn.dataset.partId;
+        if (state.selectedParts[id]) {
+          state.selectedParts[id].expected_qty = Math.min(999, (state.selectedParts[id].expected_qty || 1) + 1);
+          renderSelectedPartsBox();
+        }
+      }
+
+      // Actual qty controls (Repair Completion Modal)
+      const repDec = e.target.closest(".rep-qty-dec");
+      if (repDec) {
+        const idx = Number(repDec.dataset.idx);
+        if (state.repairParts[idx]) {
+          state.repairParts[idx].actual_qty = Math.max(0, state.repairParts[idx].actual_qty - 1);
+          renderRepairPartsList();
+        }
+      }
+      const repInc = e.target.closest(".rep-qty-inc");
+      if (repInc) {
+        const idx = Number(repInc.dataset.idx);
+        if (state.repairParts[idx]) {
+          state.repairParts[idx].actual_qty = Math.min(999, state.repairParts[idx].actual_qty + 1);
+          renderRepairPartsList();
+        }
+      }
+
+      if (!e.target.closest("#multiWrap")) {
+        document.getElementById("multiMenu").classList.remove("open");
+      }
+    });
+
+    document.getElementById("multiTriggerBtn").addEventListener("click", () => {
+      document.getElementById("multiMenu").classList.toggle("open");
+    });
+
+    document.getElementById("multiMenu").addEventListener("change", e => {
+      if (!e.target.classList.contains("part-checkbox")) return;
+      const id = e.target.value;
+      const name = e.target.dataset.partName || id;
+      if (e.target.checked) {
+        state.selectedParts[id] = { part_id: id, part_name: name, severity: "normal", expected_qty: 1 };
+      } else {
+        delete state.selectedParts[id];
+      }
+      renderSelectedPartsBox();
+    });
+
+    document.getElementById("selectedPartsContainer").addEventListener("change", e => {
+      const id = e.target.dataset.partId;
+      if (!id || !state.selectedParts[id]) return;
+      if (e.target.classList.contains("part-sev-select")) {
+        state.selectedParts[id].severity = e.target.value;
+      } else if (e.target.classList.contains("qty-num-input")) {
+        state.selectedParts[id].expected_qty = Math.max(1, Math.min(999, parseInt(e.target.value, 10) || 1));
+        renderSelectedPartsBox();
+      }
+    });
+
+    document.getElementById("repairUsedPartsList").addEventListener("change", e => {
+      if (!e.target.classList.contains("rep-qty-input")) return;
+      const idx = Number(e.target.dataset.idx);
+      if (state.repairParts[idx]) {
+        state.repairParts[idx].actual_qty = Math.max(0, Math.min(999, parseInt(e.target.value, 10) || 0));
+        renderRepairPartsList();
+      }
+    });
+
+    document.getElementById("addExtraPartBtn").addEventListener("click", () => {
+      const inp = document.getElementById("extraPartIdInput");
+      const pid = inp.value.trim().toUpperCase();
+      if (!pid) return;
+      const existing = state.repairParts.find(p => p.part_id === pid);
+      if (existing) {
+        existing.actual_qty += 1;
+      } else {
+        state.repairParts.push({ part_id: pid, part_name: pid, expected_qty: 0, actual_qty: 1 });
+      }
+      inp.value = "";
+      renderRepairPartsList();
+    });
+
+    document.getElementById("repBuilding").addEventListener("change", onBuildingChange);
+    document.getElementById("repMachine").addEventListener("change", onMachineChange);
+    document.getElementById("clearFormBtn").addEventListener("click", clearForm);
+    document.getElementById("submitReportBtn").addEventListener("click", handleSubmitReport);
+    document.getElementById("openManualRepairBtn").addEventListener("click", () => openRepairModal(""));
+    document.getElementById("submitRepairBtn").addEventListener("click", handleSubmitRepair);
+
+    document.getElementById("chartMachineSelect").addEventListener("change", e => {
+      state.selectedChartMachine = e.target.value;
+      renderCharts();
+    });
+
+    document.getElementById("reviewFilters").addEventListener("click", e => {
+      const pill = e.target.closest(".filter-pill");
+      if (!pill) return;
+      document.querySelectorAll("#reviewFilters .filter-pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      state.issueFilter = pill.dataset.filter;
+      renderIssues();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderIssues);
+    document.getElementById("refreshBtn").addEventListener("click", loadAll);
+
+    document.getElementById("openConnBtn").addEventListener("click", () => {
+      document.getElementById("cfgFormUrl").value = state.formUrl;
+      document.getElementById("cfgApiKey").value = state.apiKey;
+      openModal("connectModal");
+    });
+
+    document.getElementById("saveConnBtn").addEventListener("click", () => {
+      const url = document.getElementById("cfgFormUrl").value.trim() || DEFAULT_FORM_URL;
+      const key = document.getElementById("cfgApiKey").value.trim();
+      state.formUrl = url;
+      state.apiKey = key;
+      localStorage.setItem("sm_form_url", url);
+      localStorage.setItem("sm_api_key", key);
+      closeModal("connectModal");
+      loadAll();
+    });
+
+    document.getElementById("useDemoBtn").addEventListener("click", () => {
+      state.apiKey = "";
+      localStorage.removeItem("sm_api_key");
+      state.snapshot = createInitialDemoSnapshot();
+      closeModal("connectModal");
+      loadAll();
+      showToast("Switched to demo sample workspace.");
+    });
+
+    loadAll();
+  </script>
+</body>
+</html>
